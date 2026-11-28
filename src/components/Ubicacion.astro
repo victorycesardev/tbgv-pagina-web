@@ -1,0 +1,43 @@
+---
+import Button from "./Button.astro";
+
+const lugar = "Templo Bíblico Pedro Brand";
+const calle = "Autopista Duarte";
+const sector = "Pedro Brand";
+const ciudad = "Santo Domingo, República Dominicana";
+
+const direccion = `${lugar}, ${calle}, ${sector}, ${ciudad}`;
+const consulta = encodeURIComponent(direccion);
+
+const mapaSrc = `https://www.google.com/maps?q=${consulta}&output=embed`;
+const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${consulta}`;
+---
+<section id="ubicacion" class="mx-auto w-full max-w-5xl scroll-mt-16 py-10 md:py-16">
+  <h2 class="titulo-seccion">¿Dónde estamos?</h2>
+
+  <div class="grid items-stretch gap-6 md:grid-cols-2">
+    <iframe
+      class="aspect-video w-full border border-borde md:aspect-auto md:h-full md:min-h-[28rem] lg:min-h-[34rem]"
+      src={mapaSrc}
+      title={`Mapa de ${lugar}`}
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+
+    <div class="flex min-w-0 flex-col items-start justify-start border border-borde bg-superficie p-6 md:p-8">
+      <h3 class="font-titulo text-xl font-bold tracking-tight md:text-2xl">Dirección</h3>
+
+      <dl class="mt-4 space-y-3 text-texto-secundario">
+        <div>
+          <dt class="text-sm font-semibold uppercase tracking-widest text-acento">Ubicación</dt>
+          <dd class="mt-1 break-words">{direccion}</dd>
+        </div>
+      </dl>
+
+      <Button href={comoLlegar} externo class="mt-6 w-full sm:w-auto">
+        Cómo llegar
+      </Button>
+    </div>
+  </div>
+</section>

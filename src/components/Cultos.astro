@@ -1,0 +1,21 @@
+---
+import CultoCard from "./CultoCard.astro";
+---
+<section id="cultos" class="mx-auto w-full max-w-5xl scroll-mt-16 py-10 md:py-16">
+  <h2 class="titulo-seccion">Horario de cultos</h2>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <CultoCard
+      titulo="Culto de adoración"
+      dia="Domingos"
+      hora="9:00 AM"
+      descripcion="Un tiempo para adorar a Dios en comunidad y escuchar su Palabra."
+    />
+    <CultoCard
+      titulo="Culto de oración"
+      dia="Miércoles"
+      hora="8:00 PM"
+      descripcion="Nos reunimos a orar juntos por la iglesia, las familias y nuestra comunidad."
+    />
+  </div>
+</section>

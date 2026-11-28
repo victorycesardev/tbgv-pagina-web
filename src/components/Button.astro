@@ -1,0 +1,26 @@
+---
+interface Props {
+  href: string;
+  variante?: "primario" | "secundario" | "claro";
+  externo?: boolean;
+  class?: string;
+}
+const { href, variante = "primario", externo = false, class: extra = "" } = Astro.props;
+
+const base =
+  "inline-flex min-h-12 items-center justify-center px-8 text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+const variantes = {
+  primario: "bg-acento text-white hover:bg-acento-oscuro focus-visible:outline-acento",
+  secundario: "border border-texto text-texto hover:bg-texto hover:text-fondo focus-visible:outline-texto",
+  claro: "bg-fondo text-acento hover:bg-acento-claro focus-visible:outline-fondo",
+};
+---
+<a
+  href={href}
+  class:list={[base, variantes[variante], extra]}
+  target={externo ? "_blank" : undefined}
+  rel={externo ? "noopener" : undefined}
+>
+  <slot />
+</a>

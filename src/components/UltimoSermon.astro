@@ -1,0 +1,34 @@
+---
+import Button from "./Button.astro";
+---
+<section id="sermon" class="mx-auto w-full max-w-5xl scroll-mt-16 py-10 md:py-16">
+  <h2 class="titulo-seccion">Último sermón</h2>
+
+  <div class="grid items-center gap-6 md:grid-cols-5 md:gap-10">
+    <div class="min-w-0 md:col-span-3">
+      <iframe
+        class="aspect-video w-full border border-borde bg-texto"
+        src="https://www.youtube.com/embed/cwXPfcRBAms"
+        title="Último sermón"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <div class="min-w-0 md:col-span-2">
+      <h3 class="break-words font-titulo text-xl font-bold leading-snug tracking-tight md:text-2xl">
+        Paz en medio de la tormenta - Filipenses 4: 6 - 9 - Pastor Carlos Abreu
+      </h3>
+      <Button
+        href="https://www.youtube.com/watch?v=cwXPfcRBAms"
+        variante="secundario"
+        externo
+        class="mt-6 w-full sm:w-auto"
+      >
+        Ver en YouTube
+      </Button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,107 @@
+---
+const ACCESS_KEY = "TU_ACCESS_KEY_AQUI";
+---
+<section id="contacto" class="mx-auto w-full max-w-5xl scroll-mt-16 py-10 md:py-16">
+  <div class="grid items-start gap-6 md:grid-cols-2 md:gap-10">
+    <div>
+      <h2 class="titulo-seccion mb-4">Contáctanos</h2>
+      <p class="text-lg leading-relaxed text-texto-secundario">
+        ¿Tienes una pregunta, una petición de oración o quieres visitarnos? Escríbenos.
+      </p>
+    </div>
+
+    <form
+      id="form-contacto"
+      class="min-w-0 space-y-5 border border-borde bg-superficie p-6 md:p-8"
+    >
+      <input type="hidden" name="access_key" value={ACCESS_KEY} />
+      <input type="hidden" name="subject" value="Nuevo mensaje desde la página de la iglesia" />
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+      <div>
+        <label for="nombre" class="mb-1 block font-semibold text-texto">Nombre</label>
+        <input
+          id="nombre"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          class="min-h-12 w-full border border-borde bg-fondo px-4 py-3 text-base text-texto focus:border-acento focus:outline-none focus:ring-1 focus:ring-acento"
+        />
+      </div>
+
+      <div>
+        <label for="correo" class="mb-1 block font-semibold text-texto">Correo electrónico</label>
+        <input
+          id="correo"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class="min-h-12 w-full border border-borde bg-fondo px-4 py-3 text-base text-texto focus:border-acento focus:outline-none focus:ring-1 focus:ring-acento"
+        />
+      </div>
+
+      <div>
+        <label for="mensaje" class="mb-1 block font-semibold text-texto">Mensaje</label>
+        <textarea
+          id="mensaje"
+          name="message"
+          rows="5"
+          required
+          class="w-full border border-borde bg-fondo px-4 py-3 text-base text-texto focus:border-acento focus:outline-none focus:ring-1 focus:ring-acento"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="inline-flex min-h-12 w-full items-center justify-center bg-acento px-8 text-base font-semibold text-white transition-colors hover:bg-acento-oscuro focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento disabled:opacity-60 md:w-auto"
+      >
+        Enviar mensaje
+      </button>
+
+      <p id="estado" class="hidden p-3 font-medium" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("form-contacto") as HTMLFormElement;
+  const estado = document.getElementById("estado") as HTMLParagraphElement;
+  const boton = form.querySelector("button[type=submit]") as HTMLButtonElement;
+
+  function mostrar(texto: string, ok: boolean) {
+    estado.textContent = texto;
+    estado.className = ok
+      ? "border-l-4 border-green-700 bg-green-50 p-3 font-medium text-green-900"
+      : "border-l-4 border-red-700 bg-red-50 p-3 font-medium text-red-900";
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    estado.classList.add("hidden");
+    boton.disabled = true;
+    boton.textContent = "Enviando...";
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        mostrar("¡Gracias! Recibimos tu mensaje y te responderemos pronto.", true);
+        form.reset();
+      } else {
+        mostrar("No se pudo enviar el mensaje. Intenta de nuevo en unos minutos.", false);
+      }
+    } catch {
+      mostrar("No se pudo enviar el mensaje. Revisa tu conexión e intenta otra vez.", false);
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Enviar mensaje";
+    }
+  });
+</script>

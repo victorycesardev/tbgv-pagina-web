@@ -1,0 +1,82 @@
+---
+import NavigationButton from "./NavigationButton.astro";
+import { enlaces } from "../data/enlaces";
+---
+
+<header class="relative z-50 h-16 border-b border-borde bg-fondo">
+  <div class="mx-auto flex h-full max-w-5xl items-center justify-between px-4 md:px-8">
+    <a href="/" class="font-titulo text-2xl font-extrabold tracking-tight text-texto md:text-3xl">
+      TBGV
+    </a>
+
+    <button
+      id="boton-menu"
+      type="button"
+      class="group flex h-11 w-11 items-center justify-center text-texto hover:bg-acento-claro focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento md:hidden"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="size-6"
+        aria-hidden="true"
+      >
+        <path
+          class="group-aria-expanded:hidden"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+        />
+        <path
+          class="hidden group-aria-expanded:block"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18 18 6M6 6l12 12"
+        />
+      </svg>
+    </button>
+
+    <nav
+      id="menu"
+      aria-label="Principal"
+      class="fixed inset-x-0 bottom-0 top-16 hidden flex-col overflow-y-auto bg-acento-oscuro md:static md:h-full md:flex-row md:items-stretch md:gap-1 md:overflow-visible md:bg-transparent md:flex"
+    >
+      {enlaces.map((e) => <NavigationButton label={e.label} enlace={e.href} />)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById("menu");
+  const boton = document.getElementById("boton-menu");
+
+  function abrir(estaAbierto: boolean) {
+    menu?.classList.toggle("hidden", !estaAbierto);
+    menu?.classList.toggle("flex", estaAbierto);
+    document.documentElement.classList.toggle("overflow-hidden", estaAbierto);
+    boton?.setAttribute("aria-expanded", String(estaAbierto));
+    boton?.setAttribute("aria-label", estaAbierto ? "Cerrar menú" : "Abrir menú");
+  }
+
+  boton?.addEventListener("click", () => {
+    const estaAbierto = boton.getAttribute("aria-expanded") === "true";
+    abrir(!estaAbierto);
+  });
+
+  menu?.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => abrir(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") abrir(false);
+  });
+
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+    if (e.matches) abrir(false);
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+  enlace: string;
+}
+
+const { enlace, label } = Astro.props;
+
+const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const activo = ruta === enlace;
+---
+
+<a
+  href={enlace}
+  aria-current={activo ? "page" : undefined}
+  class:list={[
+    "flex h-14 w-full items-center border-b border-white/10 px-6 text-lg font-medium text-fondo transition-colors hover:bg-fondo hover:text-acento-oscuro",
+    "md:h-full md:w-auto md:border-b-2 md:border-transparent md:px-4 md:text-base md:text-texto md:hover:bg-transparent md:hover:text-acento",
+    activo ? "bg-white/10 md:border-acento md:bg-transparent md:text-acento" : "",
+  ]}
+>
+  {label}
+</a>

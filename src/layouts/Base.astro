@@ -1,0 +1,34 @@
+---
+import "../styles/global.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+}
+
+const {
+  titulo,
+  descripcion = "Templo Bíblico Gracia y Verdad. Horarios de cultos, eventos, sermones y ubicación.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descripcion} />
+    <title>{titulo}</title>
+  </head>
+  <body class="grid min-h-screen grid-cols-1 grid-rows-[4rem_1fr_auto] bg-fondo font-sans text-texto antialiased selection:bg-acento selection:text-white">
+    <Header />
+    <main class="min-w-0 px-4 md:px-8">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

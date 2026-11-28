@@ -1,0 +1,27 @@
+---
+interface Props {
+  titulo: string;
+  dia: string;
+  hora: string;
+  expositor?: string;
+  descripcion?: string;
+}
+const { titulo, dia, hora, expositor, descripcion } = Astro.props;
+---
+<article class="flex flex-col border border-t-4 border-borde border-t-acento bg-superficie p-6 md:p-8">
+  <p class="text-sm font-semibold uppercase tracking-widest text-acento">{dia}</p>
+  <h3 class="mt-2 font-titulo text-xl font-bold tracking-tight md:text-2xl">{titulo}</h3>
+  <p class="mt-4 text-4xl font-extrabold tracking-tight text-texto">{hora}</p>
+
+  {descripcion && (
+    <p class="mt-4 leading-relaxed text-texto-secundario">{descripcion}</p>
+  )}
+
+  {expositor && (
+    <div class="mt-auto pt-6">
+      <p class="border-t border-borde pt-4 text-sm text-texto-secundario">
+        <span class="font-semibold text-texto">Expositor:</span> {expositor}
+      </p>
+    </div>
+  )}
+</article>

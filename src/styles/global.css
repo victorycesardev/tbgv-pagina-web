@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3 {
+    @apply font-titulo tracking-tight;
+  }
+}
+
+@layer components {
+  .titulo-seccion {
+    @apply mb-8 font-titulo text-2xl font-bold tracking-tight before:mb-3 before:block before:h-1 before:w-10 before:bg-acento md:text-4xl;
+  }
+}
