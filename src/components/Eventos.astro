@@ -1,42 +1,22 @@
 ---
 import EventoCard from "./EventoCard.astro";
 import Button from "./Button.astro";
-import { eventos } from "../data/eventos";
+import { getEventosOrdenados } from "../utils/eventos";
 
 interface Props {
   limite?: number;
 }
 const { limite } = Astro.props;
 
-const ahora = new Date();
-
-const futuros = eventos
-  .map((e) => ({ ...e, fechaObj: new Date(e.inicio) }))
-  .filter((e) => e.fechaObj >= ahora)
-  .sort((a, b) => a.fechaObj.getTime() - b.fechaObj.getTime());
-
-const lista = limite ? futuros.slice(0, limite) : futuros;
-
-const capitalizar = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-
-const formatear = (e: (typeof lista)[number]) => ({
-  titulo: e.titulo,
-  lugar: e.lugar,
-  expositor: e.expositor,
-  descripcion: e.descripcion,
-  imagen: e.imagen,
-  fecha: capitalizar(
-    e.fechaObj.toLocaleDateString("es-DO", { weekday: "long", day: "numeric", month: "short" })
-  ),
-  hora: e.fechaObj.toLocaleTimeString("es-DO", { hour: "numeric", minute: "2-digit", hour12: true }),
-});
+const todos = getEventosOrdenados();
+const lista = limite ? todos.slice(0, limite) : todos;
 ---
 <section id="eventos" class="mx-auto w-full max-w-5xl scroll-mt-16 py-10 md:py-16">
   <h2 class="titulo-seccion">Próximos eventos</h2>
 
   {lista.length > 0 ? (
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {lista.map((e) => <EventoCard {...formatear(e)} />)}
+      {lista.map((e) => <EventoCard {...e} />)}
     </div>
   ) : (
     <p class="border border-borde bg-superficie p-6 text-texto-secundario">

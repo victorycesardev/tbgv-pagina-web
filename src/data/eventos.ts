@@ -21,5 +21,5 @@ export const eventos: Evento[] = [
     lugar: "Colegio Huerto Infantil",
     descripcion: "Celebrando unanimes el nacimiento de nuestro Señor Jesucristo.",
     imagen: "/eventos/compartir_navideño.jpg",
-  },
+  }
 ];

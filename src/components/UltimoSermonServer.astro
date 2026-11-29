@@ -1,0 +1,99 @@
+---
+import Button from "./Button.astro";
+
+const CHANNEL_ID = "UCiR1wkL8Y8PN1WMNEWK59Xg";
+const API_KEY = import.meta.env.YOUTUBE_API_KEY;
+
+const decodificar = (s: string) =>
+  s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+   .replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+
+let video: { id: string; titulo: string } | null = null;
+
+// 1. Busca el último directo ya terminado (lo que casi siempre quieres mostrar)
+if (API_KEY) {
+  try {
+    const params = new URLSearchParams({
+      key: API_KEY,
+      channelId: CHANNEL_ID,
+      eventType: "completed",
+      type: "video",
+      order: "date",
+      part: "snippet",
+      maxResults: "1",
+    });
+    const res = await fetch(`https://www.googleapis.com/youtube/v3/search?${params}`);
+    if (res.ok) {
+      const data = await res.json();
+      const item = data.items?.[0];
+      if (item) {
+        video = { id: item.id.videoId, titulo: decodificar(item.snippet.title) };
+      }
+    }
+  } catch {
+    // seguimos al respaldo
+  }
+}
+
+// 2. Si no hay clave o no encontró ningún directo, usa el último video del canal (podría ser un Short)
+if (!video) {
+  try {
+    const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+    const res = await fetch(url);
+    if (res.ok) {
+      const xml = await res.text();
+      const entrada = xml.split("<entry>")[1];
+      const id = entrada?.match(/<yt:videoId>(.*?)<\/yt:videoId>/)?.[1];
+      const titulo = entrada?.match(/<title>(.*?)<\/title>/)?.[1];
+      if (id && titulo) {
+        video = { id, titulo: decodificar(titulo) };
+      }
+    }
+  } catch {
+    // queda null
+  }
+}
+
+Astro.response.headers.set("Cache-Control", "public, max-age=1800");
+---
+<div class="grid items-center gap-6 md:grid-cols-5 md:gap-10">
+  {video ? (
+    <>
+      <div class="min-w-0 md:col-span-3">
+        <iframe
+          class="aspect-video w-full border border-borde bg-texto"
+          src={`https://www.youtube.com/embed/${video.id}`}
+          title={video.titulo}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="min-w-0 md:col-span-2">
+        <h3 class="break-words font-titulo text-xl font-bold leading-snug tracking-tight md:text-2xl">
+          {video.titulo}
+        </h3>
+        <Button
+          href={`https://www.youtube.com/watch?v=${video.id}`}
+          variante="secundario"
+          externo
+          class="mt-6 w-full sm:w-auto"
+        >
+          Ver en YouTube
+        </Button>
+      </div>
+    </>
+  ) : (
+    <div class="md:col-span-5">
+      <Button
+        href={`https://www.youtube.com/channel/${CHANNEL_ID}`}
+        variante="secundario"
+        externo
+      >
+        Ver sermones en YouTube
+      </Button>
+    </div>
+  )}
+</div>

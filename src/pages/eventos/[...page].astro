@@ -1,0 +1,61 @@
+---
+import Base from "../../layouts/Base.astro";
+import EventoCard from "../../components/EventoCard.astro";
+import Button from "../../components/Button.astro";
+import { getEventosOrdenados } from "../../utils/eventos";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const eventos = getEventosOrdenados();
+  return paginate(eventos, { pageSize: 9 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+
+const titulo =
+  page.currentPage > 1
+    ? `Eventos (página ${page.currentPage}) | TBGV`
+    : "Eventos | TBGV";
+---
+<Base titulo={titulo}>
+  <section class="mx-auto w-full max-w-5xl py-10 md:py-16">
+    <h1 class="titulo-seccion">Eventos</h1>
+
+    {page.data.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {page.data.map((e) => <EventoCard {...e} />)}
+      </div>
+    ) : (
+      <p class="border border-borde bg-superficie p-6 text-texto-secundario">
+        Pronto anunciaremos nuevos eventos.
+      </p>
+    )}
+
+    {page.lastPage > 1 && (
+      <nav
+        aria-label="Paginación de eventos"
+        class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-borde pt-6 sm:flex-row"
+      >
+        <div class="w-full sm:w-40">
+          {page.url.prev && (
+            <Button href={page.url.prev} variante="secundario" class="w-full">
+              ← Anteriores
+            </Button>
+          )}
+        </div>
+
+        <p class="order-first text-sm text-texto-secundario sm:order-none">
+          Página {page.currentPage} de {page.lastPage}
+        </p>
+
+        <div class="w-full sm:w-40">
+          {page.url.next && (
+            <Button href={page.url.next} variante="secundario" class="w-full">
+              Siguientes →
+            </Button>
+          )}
+        </div>
+      </nav>
+    )}
+  </section>
+</Base>
