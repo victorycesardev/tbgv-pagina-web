@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import EventosHero from "../../components/EventosHero.astro";
 import EventoCard from "../../components/EventoCard.astro";
 import Button from "../../components/Button.astro";
 import { getEventosOrdenados } from "../../utils/eventos";
@@ -18,9 +19,9 @@ const titulo =
     : "Eventos | TBGV";
 ---
 <Base titulo={titulo}>
-  <section class="mx-auto w-full max-w-5xl py-10 md:py-16">
-    <h1 class="titulo-seccion">Eventos</h1>
+  <EventosHero />
 
+  <section class="mx-auto w-full max-w-5xl pb-10 md:pb-16">
     {page.data.length > 0 ? (
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {page.data.map((e) => <EventoCard {...e} />)}

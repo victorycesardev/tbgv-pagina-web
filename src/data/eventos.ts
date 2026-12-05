@@ -21,5 +21,12 @@ export const eventos: Evento[] = [
     lugar: "Colegio Huerto Infantil",
     descripcion: "Celebrando unanimes el nacimiento de nuestro Señor Jesucristo.",
     imagen: "/eventos/compartir_navideño.jpg",
+  },
+  {
+    titulo: "Pasadia Navideño",
+    inicio: "2026-12-13T09:30",
+    lugar: "Campamento APEN",
+    descripcion: "Un dia para compartir y celebrar el nacimiento de nuestro salvador.",
+    imagen: "/eventos/pasadia_navideño.jpeg"
   }
 ];

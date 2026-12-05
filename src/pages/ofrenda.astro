@@ -1,7 +1,29 @@
 ---
-import Base from "../layouts/Base.astro"
+import Base from "../layouts/Base.astro";
+import OfrendaMensaje from "../components/OfrendaMensaje.astro";
+import CuentaBancaria from "../components/CuentaBancaria.astro";
 ---
+<Base titulo="Ofrenda | TBGV">
+  <OfrendaMensaje />
 
-<Base titulo="TBGV | Ofrenda">
-    <h1>Como ofrendar</h1>
+  <section id="cuentas" class="mx-auto w-full max-w-5xl scroll-mt-16 pb-10 md:pb-16">
+    <div class="grid gap-6 md:grid-cols-2">
+      <CuentaBancaria
+        banco="Banco Dominicano"
+        tipoCuenta="Cuenta de Ahorros"
+        numeroCuenta="000000000000"
+        titular="Templo Bíblico Gracia y Verdad"
+        rnc="000-00000-0"
+      />
+      <CuentaBancaria
+        banco="Banco Dominicano"
+        tipoCuenta="Cuenta de Ahorros"
+        numeroCuenta="000000000000"
+        titular="Templo Bíblico Gracia y Verdad"
+        rnc="000-00000-0"
+      />
+      
+    </div>
+
+  </section>
 </Base>

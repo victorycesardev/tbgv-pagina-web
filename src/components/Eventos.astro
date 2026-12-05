@@ -12,7 +12,11 @@ const todos = getEventosOrdenados();
 const lista = limite ? todos.slice(0, limite) : todos;
 ---
 <section id="eventos" class="mx-auto w-full max-w-5xl scroll-mt-16 py-10 md:py-16">
-  <h2 class="titulo-seccion">Próximos eventos</h2>
+  <h2 class="titulo-seccion mb-4">Próximos eventos</h2>
+  <p class="mb-8 max-w-2xl leading-relaxed text-texto-secundario">
+    Retiros, conciertos y actividades para toda la familia. Aquí encuentras las
+    próximas fechas para que no te las pierdas.
+  </p>
 
   {lista.length > 0 ? (
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
