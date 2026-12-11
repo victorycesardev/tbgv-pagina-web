@@ -20,7 +20,7 @@ export function getEventosOrdenados(): EventoFormateado[] {
       const fechaObj = new Date(e.inicio);
       // Fin del día del evento: medianoche de ese mismo día
       const finDelDia = new Date(fechaObj);
-      finDelDia.setHours(23, 59, 59, 999);
+      finDelDia.setHours(23, 50, 0, 0);
       return { ...e, fechaObj, finDelDia };
     })
     .filter((e) => e.finDelDia >= ahora)

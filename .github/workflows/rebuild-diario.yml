@@ -1,0 +1,13 @@
+name: Reconstruir diario
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Llamar al Build Hook de Cloudflare
+        run: curl -X POST "${{ secrets.BUILD_HOOK_URL }}"
